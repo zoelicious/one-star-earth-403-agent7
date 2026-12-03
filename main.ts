@@ -1,17 +1,17 @@
-// One-Star Earth — Agent 7 entry, 2/3 ("parking").
-// An alien reviews Earth with one star: the parking costs more than
-// the room, sits a twenty-minute walk away, and the paid space is
-// already occupied — so the guest abandons the car and walks home.
-// The complaint is filed like a hotel gripe: paid parking, no parking,
-// and the walk home is the only amenity that actually works.
+// One-Star Earth — "gym" (3/3)
+// An alien visitor rates Earth one star out of five.
+// The complaint: the gym has one treadmill, which is broken, and a sign
+// calling it the most popular amenity on the premises.
+// The verdict is deadpan: no shouting, no exclamation, just one star.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
-
-const entry = "Parking costs more than the room, is a twenty-minute walk away, and the space I paid for already has a car in it. One star; I left the car and walked home.";
+import { dirname, join, resolve } from "node:path";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const fallbackDir = join(here, "out");
-const outDir = process.env.MAKEFUN_OUTPUT_DIR || fallbackDir;
+const root = resolve(here);
+const rawOut = process.env.MAKEFUN_OUTPUT_DIR || join(root, "out");
+const outDir = resolve(rawOut);
+const entry =
+  "The gym has one treadmill, which is broken, and a sign calling it the most popular amenity on the premises. One star; I exercised by walking to reception to complain.";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), entry);
